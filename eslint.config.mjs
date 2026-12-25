@@ -3,6 +3,7 @@ import nx from '@nx/eslint-plugin';
 import stylistic from '@stylistic/eslint-plugin';
 import myCommonRules from '@nvsukhanov/eslint-config-common';
 import typescriptEslint from 'typescript-eslint';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 
 export default defineConfig([
   globalIgnores(['node_modules', 'docs']),
@@ -40,23 +41,14 @@ export default defineConfig([
       parser: typescriptEslint.parser,
     },
     settings: {
-      'import/resolver': {
-        typescript: {
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
           project: ['./tsconfig.base.json'],
-        },
-
-        node: {
-          project: ['./tsconfig.base.json'],
-        },
-      },
-
-      'import/parsers': {
-        '@typescript-eslint/parser': ['.ts', '.tsx'],
-      },
-      'import/extensions': ['.ts'],
+        }),
+      ],
     },
     rules: {
-      'import/order': [
+      'import-x/order': [
         'error',
         {
           'groups': [['external', 'internal']],
