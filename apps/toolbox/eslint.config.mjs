@@ -11,4 +11,5 @@ export default defineConfig([
     },
   },
   nx.configs['flat/react-typescript'],
+  nx.configs['flat/react-jsx'],
 ]);
