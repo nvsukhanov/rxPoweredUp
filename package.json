@@ -18,7 +18,7 @@
   "private": true,
   "devDependencies": {
     "@eslint/js": "^10.0.0",
-    "@nvsukhanov/eslint-config-common": "file:lib/eslint-config-common",
+    "@nvsukhanov/eslint-config-common": "0.2.0",
     "@nx/esbuild": "^24.0.0",
     "@nx/eslint": "^24.0.0",
     "@nx/eslint-plugin": "^24.0.0",
