@@ -2,6 +2,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "rootDir": ".",
+    "noEmit": true,
     "sourceMap": true,
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
@@ -13,17 +14,20 @@
     "noUnusedLocals": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
     "moduleResolution": "bundler",
     "importHelpers": false,
     "target": "esnext",
     "module": "esnext",
     "useDefineForClassFields": true,
-    "lib": ["es2020", "dom"],
+    "lib": ["ES2022"],
+    "types": ["web-bluetooth", "node", "vitest/globals"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "paths": {
-      "rxpoweredup": ["./lib/rxpoweredup/src/index.ts"]
+      "rxpoweredup": ["./src/index.ts"]
     }
   },
+  "include": ["src/**/*.ts"],
   "exclude": ["node_modules"]
 }

@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 export default defineConfig({
   root: __dirname,
-  cacheDir: '../../node_modules/.vite/apps/toolbox',
+  cacheDir: '../node_modules/.vite/toolbox',
 
   server: {
     port: 4200,
@@ -22,13 +22,13 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      // keep in sync with 'paths' in tsconfig.base.json
-      rxpoweredup: resolve(__dirname, '../../lib/rxpoweredup/src/index.ts'),
+      // keep in sync with 'paths' in tsconfig.json
+      rxpoweredup: resolve(__dirname, '../src/index.ts'),
     },
   },
 
   build: {
-    outDir: '../../dist/toolbox',
+    outDir: '../dist/toolbox',
     emptyOutDir: true,
     reportCompressedSize: true,
     commonjsOptions: {
