@@ -21,5 +21,14 @@
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.0.0",
     "tsyringe": "^4.0.0"
-  }
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "module": "./src/index.js"
 }

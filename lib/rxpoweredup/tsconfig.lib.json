@@ -3,7 +3,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "outDir": "../../dist/rxpoweredup",
-    "rootDir": "./src",
+    "rootDir": ".",
     "esModuleInterop": true,
     "declaration": false,
     "removeComments": true,

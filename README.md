@@ -4,7 +4,7 @@
 [![CI Status](https://github.com/nvsukhanov/rxpoweredup/actions/workflows/ci.yml/badge.svg)](https://github.com/nvsukhanov/rxpoweredup/actions)
 [![NPM Version](https://img.shields.io/npm/v/rxpoweredup.svg?style=flat)](https://www.npmjs.com/package/rxpoweredup)
 
-This is a Nx monorepo for rxPoweredUp packages.
+This is a monorepo for rxPoweredUp packages.
 
 ## Packages
 
