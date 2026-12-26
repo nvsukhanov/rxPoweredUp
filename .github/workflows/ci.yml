@@ -1,26 +1,37 @@
 name: CI
 on: push
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # every commit on main gets a full run
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
     timeout-minutes: 5
-    runs-on: ${{ fromJSON('["ubuntu-latest", "self-hosted"]')[github.repository == 'github/docs-internal'] }}
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          registry-url: 'https://registry.npmjs.org'
           node-version: '24.x'
+          cache: 'npm'
       - name: Install modules
-        run: npm install
+        id: install
+        run: npm ci
       - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run lint
       - name: Format check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
       - name: Typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run typecheck
       - name: Run tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test
       - name: Build docs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run docs
       - name: Build scripts
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build
