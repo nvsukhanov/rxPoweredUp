@@ -1,5 +1,5 @@
 import { instance, mock, verify, when } from 'ts-mockito';
-import { Subject, Subscription } from 'rxjs';
+import { Subject, Subscription, firstValueFrom } from 'rxjs';
 
 import { TaskWithResponse } from './task-with-response';
 import { RawMessage } from '../../../types';
@@ -38,13 +38,15 @@ describe('TaskWithResponse', () => {
     verify(channelMock.sendMessage(message)).once();
   });
 
-  it('should complete result on discard', (done) => {
+  it('should complete result on discard', () => {
+    const onComplete = vi.fn();
     subscription.add(
       subject.result.subscribe({
-        complete: done,
+        complete: onComplete,
       })
     );
     subject.discard();
+    expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
   it('should re-send message on second execute if no result has been received', () => {
@@ -60,32 +62,20 @@ describe('TaskWithResponse', () => {
     verify(channelMock.sendMessage(message)).once();
   });
 
-  it('should emit result on execute', (done) => {
-    subscription.add(
-      subject.result.subscribe((value) => {
-        expect(value).toBe(result);
-        done();
-      })
-    );
+  it('should emit result on execute', async () => {
+    const emittedResult = firstValueFrom(subject.result);
     subscription.add(subject.execute(instance(channelMock)).subscribe());
     responsesStream.next(result);
+    expect(await emittedResult).toBe(result);
   });
 
-  it('should capture early response (before the message send promise is resolved)', (done) => {
-    let resolveHandler: () => void;
-    const promise = new Promise<void>((resolve) => {
-      resolveHandler = resolve;
-    });
-    subscription.add(
-      subject.result.subscribe((value) => {
-        expect(value).toBe(result);
-        resolveHandler();
-        done();
-      })
-    );
-    when(channelMock.sendMessage(message)).thenReturn(promise);
+  it('should capture early response (before the message send promise is resolved)', async () => {
+    const pendingPromise = new Promise<void>(() => void 0);
+    const emittedResult = firstValueFrom(subject.result);
+    when(channelMock.sendMessage(message)).thenReturn(pendingPromise);
     subscription.add(subject.execute(instance(channelMock)).subscribe());
     responsesStream.next(result);
+    expect(await emittedResult).toBe(result);
   });
 
   it('should not re-send message if early response has been received', () => {

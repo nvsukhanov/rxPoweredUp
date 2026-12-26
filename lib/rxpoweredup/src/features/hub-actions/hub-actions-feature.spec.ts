@@ -1,4 +1,4 @@
-import { Subject, Subscription, of } from 'rxjs';
+import { Subject, Subscription, firstValueFrom, of } from 'rxjs';
 import { instance, mock, when } from 'ts-mockito';
 
 import { HubActionsFeature } from './hub-actions-feature';
@@ -29,11 +29,11 @@ describe('HubActionsFeature', () => {
 
   describe('willDisconnect', () => {
     it('should emit when a willDisconnect message is received', () => {
-      const subscriberMock = jest.fn();
+      const subscriberMock = vi.fn();
       subscriptions.push(subject.willDisconnect.subscribe(subscriberMock));
       inboundMessages.next({ actionType: HubActionType.willDisconnect } as HubActionInboundMessage);
       expect(subscriberMock).toHaveBeenCalled();
-      const lateMock = jest.fn();
+      const lateMock = vi.fn();
       subscriptions.push(subject.willDisconnect.subscribe(lateMock));
       expect(lateMock).toHaveBeenCalled();
     });
@@ -41,31 +41,31 @@ describe('HubActionsFeature', () => {
 
   describe('willSwitchOff', () => {
     it('should emit when a willSwitchOff message is received', () => {
-      const subscriberMock = jest.fn();
+      const subscriberMock = vi.fn();
       subscriptions.push(subject.willSwitchOff.subscribe(subscriberMock));
       inboundMessages.next({ actionType: HubActionType.willSwitchOff } as HubActionInboundMessage);
       expect(subscriberMock).toHaveBeenCalled();
-      const lateMock = jest.fn();
+      const lateMock = vi.fn();
       subscriptions.push(subject.willSwitchOff.subscribe(lateMock));
       expect(lateMock).toHaveBeenCalled();
     });
   });
 
   describe('disconnect', () => {
-    it('should send a disconnect message', (done) => {
+    it('should send a disconnect message', async () => {
       const mockMessage = Symbol() as unknown as RawMessage<MessageType.action>;
       when(hubActionsMessageFactoryMock.createDisconnectMessage()).thenReturn(mockMessage);
       when(messengerMock.sendWithoutResponse(mockMessage)).thenReturn(of(void 0));
-      subscriptions.push(subject.disconnect().subscribe(done));
+      await expect(firstValueFrom(subject.disconnect())).resolves.toBeUndefined();
     });
   });
 
   describe('switchOff', () => {
-    it('should send a switchOff message', (done) => {
+    it('should send a switchOff message', async () => {
       const mockMessage = Symbol() as unknown as RawMessage<MessageType.action>;
       when(hubActionsMessageFactoryMock.createSwitchOffMessage()).thenReturn(mockMessage);
       when(messengerMock.sendWithoutResponse(mockMessage)).thenReturn(of(void 0));
-      subscriptions.push(subject.switchOff().subscribe(done));
+      await expect(firstValueFrom(subject.switchOff())).resolves.toBeUndefined();
     });
   });
 });

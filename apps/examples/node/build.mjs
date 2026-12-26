@@ -11,7 +11,7 @@ await build({
   entryPoints: ['motor-speed', 'port-value', 'pf-motor-power'].map((name) => `${APP_DIR}/src/${name}.ts`),
   outdir: OUT_DIR,
   outExtension: { '.js': '.mjs' },
-  tsconfig: `${APP_DIR}/tsconfig.app.json`,
+  tsconfig: `${APP_DIR}/tsconfig.json`,
   platform: 'node',
   format: 'esm',
   target: 'esnext',

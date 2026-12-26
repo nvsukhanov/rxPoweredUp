@@ -105,28 +105,22 @@ describe('HubPropertiesFeature', () => {
         verify(messengerMock.sendWithoutResponse(subscribeMessage)).once();
       });
 
-      it('should propagate inbound buttonState messages to subscribers', (done) => {
+      it('should propagate inbound buttonState messages to subscribers', () => {
         const consumersCount = 3;
         let correctReceptions = 0;
-
-        function onCorrectReception(): void {
-          correctReceptions++;
-          if (correctReceptions === consumersCount) {
-            done();
-          }
-        }
 
         for (let i = 0; i < consumersCount; i++) {
           subscription.add(
             getStream().subscribe((r) => {
               if (isMessageValueValid(r)) {
-                onCorrectReception();
+                correctReceptions++;
               }
             })
           );
         }
         verify(messengerMock.sendWithoutResponse(subscribeMessage)).once();
         inboundMessages.next(messageSample);
+        expect(correctReceptions).toBe(consumersCount);
       });
 
       it('should not send multiple subscription messages when multiple consumers subscribes to a single observable', () => {
