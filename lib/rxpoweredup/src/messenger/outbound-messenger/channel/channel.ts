@@ -20,7 +20,7 @@ export class Channel implements IChannel {
       if (beforeSend) {
         beforeSend();
       }
-      return this.characteristic.writeValueWithoutResponse(packet);
+      return this.characteristic.writeValueWithoutResponse(packet as Uint8Array<ArrayBuffer>);
     });
     this.queue = p.catch(() => void 0);
     return p;

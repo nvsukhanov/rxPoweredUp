@@ -11,10 +11,9 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "noUnusedLocals": true,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": false,
     "target": "esnext",
     "module": "esnext",
@@ -22,9 +21,8 @@
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "rxpoweredup": ["lib/rxpoweredup/src/index.ts"]
+      "rxpoweredup": ["./lib/rxpoweredup/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
