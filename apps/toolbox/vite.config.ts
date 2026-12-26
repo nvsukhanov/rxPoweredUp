@@ -1,7 +1,9 @@
 /// <reference types='vitest' />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
+import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
+
+import { resolve } from 'node:path';
 
 export default defineConfig({
   root: __dirname,
@@ -18,15 +20,18 @@ export default defineConfig({
   },
   logLevel: 'info',
 
-  plugins: [react(), nxViteTsPaths()],
+  plugins: [react(), nxReadySignal()],
 
-  // Uncomment this if you are using workers.
-  // worker: {
-  //  plugins: [ nxViteTsPaths() ],
-  // },
+  resolve: {
+    alias: {
+      // keep in sync with 'paths' in tsconfig.base.json
+      rxpoweredup: resolve(__dirname, '../../lib/rxpoweredup/src/index.ts'),
+    },
+  },
 
   build: {
-    outDir: '../../dist/apps/toolbox',
+    outDir: '../../dist/toolbox',
+    emptyOutDir: true,
     reportCompressedSize: true,
     commonjsOptions: {
       transformMixedEsModules: true,

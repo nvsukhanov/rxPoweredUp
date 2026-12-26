@@ -21,7 +21,7 @@ export class LinuxChromeChannel implements IChannel {
         beforeSend();
       }
       // writeValueWithoutResponse causes Chrome under linux to immediately lose connection to the small technic hub
-      return this.characteristic.writeValueWithResponse(packet);
+      return this.characteristic.writeValueWithResponse(packet as Uint8Array<ArrayBuffer>);
     });
     this.queue = p.catch(() => void 0);
     return p;

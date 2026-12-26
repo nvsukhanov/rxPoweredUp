@@ -44,7 +44,7 @@ describe('TaskPortOutputCommand', () => {
 
     it('should throw error when invalid state transition', () => {
       subject.state = PortOutputCommandTaskState.waitingForResponse;
-      expect(() => (subject.state = PortOutputCommandTaskState.pending)).toThrowError();
+      expect(() => (subject.state = PortOutputCommandTaskState.pending)).toThrow();
     });
   });
 

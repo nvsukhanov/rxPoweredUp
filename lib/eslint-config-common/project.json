@@ -1,7 +1,7 @@
 {
   "name": "common-lint",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "lib/common-lint/src",
+  "sourceRoot": "lib/eslint-config-common",
   "projectType": "library",
   "targets": {},
   "tags": []
