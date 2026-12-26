@@ -8,14 +8,14 @@ const CONFIG = defineConfig({
   output: [
     {
       format: 'esm',
-      file: '../../dist/rxpoweredup/rxpoweredup.min.js',
+      file: 'dist/rxpoweredup/rxpoweredup.min.js',
       plugins: [terser()],
     },
   ],
   plugins: [
     resolve(),
     typescript({
-      tsconfig: 'tsconfig.lib.json',
+      tsconfig: 'tsconfig.build.json',
       sourceMap: false,
     }),
   ],

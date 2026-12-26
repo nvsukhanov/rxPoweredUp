@@ -1,22 +1,50 @@
 {
-  "name": "@rxpoweredup/workspace",
-  "version": "0.0.0",
+  "name": "rxpoweredup",
+  "version": "0.4.11",
+  "description": "A Typescript RxJS-based library for controlling LEGO Powered UP hubs & peripherals.",
+  "homepage": "https://github.com/nvsukhanov/rxPoweredUp/",
+  "keywords": [
+    "LEGO",
+    "Powered UP",
+    "BLE",
+    "Bluetooth",
+    "RxJS",
+    "TypeScript"
+  ],
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "author": "Nikolai Sukhanov <nvsukhanov@outlook.com>",
   "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "module": "./src/index.js",
+  "private": true,
   "scripts": {
     "check": "npm run format:check && npm run build && npm run lint && npm run typecheck && npm run test && npm run docs",
-    "lint": "eslint apps/toolbox apps/examples/node lib/rxpoweredup --max-warnings=0",
-    "typecheck": "tsc -p lib/rxpoweredup && tsc -p apps/toolbox && tsc -p apps/examples/node",
-    "test": "vitest run --root lib/rxpoweredup",
-    "docs": "cd lib/rxpoweredup && typedoc",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc -p . && tsc -p toolbox && tsc -p examples/node",
+    "test": "vitest run",
+    "docs": "typedoc",
     "build": "npm run build:rxpoweredup && npm run build:node-examples && npm run build:toolbox",
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
-    "start:toolbox": "vite apps/toolbox",
-    "build:rxpoweredup": "node lib/rxpoweredup/build.mjs",
-    "build:toolbox": "vite build apps/toolbox",
-    "build:node-examples": "node apps/examples/node/build.mjs"
+    "start:toolbox": "vite toolbox",
+    "build:rxpoweredup": "node build.mjs",
+    "build:toolbox": "vite build toolbox",
+    "build:node-examples": "node examples/node/build.mjs"
   },
-  "private": true,
+  "dependencies": {
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.0.0",
+    "tsyringe": "^4.0.0"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
     "@nvsukhanov/eslint-config-common": "0.2.0",
@@ -37,6 +65,9 @@
     "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-react-hooks": "^7.0.0",
     "prettier": "^2.6.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0",
     "rollup": "^4.0.0",
     "sass": "^1.0.0",
     "ts-mockito": "^2.0.0",
@@ -46,15 +77,7 @@
     "typescript-eslint": "^8.77.0",
     "vite": "^6.0.0",
     "vitest": "^5.0.0",
-    "webbluetooth": "^3.0.0"
-  },
-  "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-router-dom": "^7.0.0",
-    "reflect-metadata": "^0.2.0",
-    "rxjs": "^7.0.0",
-    "tsyringe": "^4.0.0",
+    "webbluetooth": "^3.0.0",
     "zustand": "^5.0.0"
   },
   "overrides": {

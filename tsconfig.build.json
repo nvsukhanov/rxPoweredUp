@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
-    "outDir": "../../dist/rxpoweredup",
+    "outDir": "./dist/rxpoweredup",
     "rootDir": ".",
     "declaration": false,
     "removeComments": true,
