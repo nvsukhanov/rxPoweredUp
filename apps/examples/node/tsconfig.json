@@ -1,17 +1,9 @@
 {
   "extends": "../../../tsconfig.base.json",
-  "files": [],
-  "include": [],
-  "references": [
-    {
-      "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.spec.json"
-    }
-  ],
   "compilerOptions": {
+    "noEmit": true,
     "esModuleInterop": true,
-    "types": ["node"]
-  }
+    "types": ["web-bluetooth", "node"]
+  },
+  "include": ["src/**/*.ts"]
 }

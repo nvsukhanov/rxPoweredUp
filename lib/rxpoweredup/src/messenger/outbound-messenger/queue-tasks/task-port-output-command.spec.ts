@@ -1,5 +1,5 @@
 import { anything, instance, mock, verify, when } from 'ts-mockito';
-import { take } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 
 import { PortOutputCommandTaskState, TaskPortOutputCommand } from './task-port-output-command';
 import { RawPortOutputCommandMessage } from '../../../types';
@@ -49,37 +49,31 @@ describe('TaskPortOutputCommand', () => {
   });
 
   describe('discard', () => {
-    it('should complete result', (done) => {
+    it('should complete result', () => {
+      const onComplete = vi.fn();
       subject.result.subscribe({
-        complete: () => done(),
+        complete: onComplete,
       });
       subject.discard();
+      expect(onComplete).toHaveBeenCalledTimes(1);
     });
   });
 
   describe('emitError', () => {
-    it('should emit error', (done) => {
+    it('should emit error', async () => {
       const error = new Error();
-      subject.result.subscribe({
-        error: (e) => {
-          expect(e).toBe(error);
-          done();
-        },
-      });
+      const result = firstValueFrom(subject.result);
       subject.emitError(error);
+      await expect(result).rejects.toBe(error);
     });
   });
 
   describe('setExecutionStatus', () => {
-    it('should emit status', (done) => {
+    it('should emit status', async () => {
       const status = Symbol() as unknown as number;
-      subject.result.subscribe({
-        next: (s) => {
-          expect(s).toBe(status);
-          done();
-        },
-      });
+      const result = firstValueFrom(subject.result);
       subject.setExecutionStatus(status);
+      expect(await result).toBe(status);
     });
 
     [
@@ -87,26 +81,27 @@ describe('TaskPortOutputCommand', () => {
       PortCommandExecutionStatus.executionError,
       PortCommandExecutionStatus.completed,
     ].forEach((status) => {
-      it(`should complete result when terminal status ${PortCommandExecutionStatus[status]} is reached`, (done) => {
+      it(`should complete result when terminal status ${PortCommandExecutionStatus[status]} is reached`, () => {
+        const onComplete = vi.fn();
         subject.result.subscribe({
-          complete: () => done(),
+          complete: onComplete,
         });
         subject.setExecutionStatus(status);
+        expect(onComplete).toHaveBeenCalledTimes(1);
       });
     });
   });
 
   describe('execute', () => {
-    it('should send message to channel when subscribed', (done) => {
+    it('should send message to channel when subscribed', async () => {
       const channelMock = mock<IChannel>();
       when(channelMock.sendMessage(message, anything())).thenResolve();
       const e = subject.execute(instance(channelMock));
       verify(channelMock.sendMessage(message, anything())).never();
-      e.pipe(take(1)).subscribe(() => {
-        verify(channelMock.sendMessage(message, anything())).once();
-        done();
-      });
+      const executed = firstValueFrom(e);
       subject.setExecutionStatus(PortCommandExecutionStatus.inProgress);
+      await executed;
+      verify(channelMock.sendMessage(message, anything())).once();
     });
   });
 });

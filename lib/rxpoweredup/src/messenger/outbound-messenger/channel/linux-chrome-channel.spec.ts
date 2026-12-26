@@ -45,7 +45,7 @@ describe('LinuxChromeChannel', () => {
     verify(messageMiddlewareMock[0].handle(message)).once();
   });
 
-  it('should not send message before the previous one is sent', (done) => {
+  it('should not send message before the previous one is sent', async () => {
     let isMessage2Sent = false;
 
     const message1 = {} as RawMessage<MessageType>;
@@ -63,10 +63,10 @@ describe('LinuxChromeChannel', () => {
       return Promise.resolve();
     });
 
-    subject.sendMessage(message1).then(() => {
+    const message1Sent = subject.sendMessage(message1).then(() => {
       expect(isMessage2Sent).toBe(false);
-      done();
     });
     subject.sendMessage(message2);
+    await message1Sent;
   });
 });
