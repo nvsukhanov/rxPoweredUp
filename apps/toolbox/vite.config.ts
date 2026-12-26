@@ -1,7 +1,6 @@
 /// <reference types='vitest' />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 
 import { resolve } from 'node:path';
 
@@ -20,7 +19,7 @@ export default defineConfig({
   },
   logLevel: 'info',
 
-  plugins: [react(), nxReadySignal()],
+  plugins: [react()],
 
   resolve: {
     alias: {

@@ -1,6 +1,7 @@
 import type { Config } from 'jest';
-import { getJestProjectsAsync } from '@nx/jest';
 
-export default async (): Promise<Config> => ({
-  projects: await getJestProjectsAsync(),
-});
+const CONFIG: Config = {
+  projects: ['<rootDir>/lib/rxpoweredup', '<rootDir>/apps/examples/node'],
+};
+
+export default CONFIG;

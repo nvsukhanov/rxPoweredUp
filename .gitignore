@@ -34,6 +34,3 @@ tsconfig.tsbuildinfo
 # System files
 .DS_Store
 Thumbs.db
-
-.nx
-tmp
